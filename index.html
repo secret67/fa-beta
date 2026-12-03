@@ -44,7 +44,7 @@
   .bar nav a:hover { color: var(--ink); }
 
   /* hero: the page is a canvas */
-  .hero { position: relative; min-height: min(780px, 100vh); overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero { position: relative; min-height: min(840px, 100vh); overflow: hidden; border-bottom: 1px solid var(--line); }
   #paint { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
   .hero-copy { position: relative; z-index: 2; padding: 9vh 0 120px; max-width: 620px; pointer-events: none; }
   .hero-copy > * { pointer-events: auto; }
@@ -55,6 +55,26 @@
   .download:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(92, 196, 226, .7); }
   .download:active { transform: translateY(0); }
   .download svg { width: 24px; height: 24px; }
+  /* Windows: the Store first (recommended, filled), the .exe second (outlined); one column when narrow */
+  .get { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; max-width: 600px; }
+  .get-opt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .get-btn { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 20px; border-radius: 16px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+  .get-btn:hover { transform: translateY(-2px); }
+  .get-btn:active { transform: translateY(0); }
+  .get-ico { width: 28px; height: 28px; flex: none; }
+  .get-txt { display: flex; flex-direction: column; gap: 4px; line-height: 1.1; min-width: 0; }
+  .get-txt small { font-size: 12.5px; font-weight: 500; opacity: .78; }
+  .get-txt b { font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .get-store { background: linear-gradient(135deg, #8ddff0, #3a9fd0); color: var(--on-brand); box-shadow: 0 10px 28px -12px rgba(92, 200, 224, .6); }
+  .get-store:hover { box-shadow: 0 16px 34px -12px rgba(92, 200, 224, .75); }
+  .get-exe { color: var(--ink); background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .get-exe:hover { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38); }
+  .get-perks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .get-perks li { display: inline-flex; align-items: center; gap: 6px; }
+  .get-perks li::before { content: ""; width: 9px; height: 5px; border: solid var(--brand); border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+  .get-note { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  @media (max-width: 560px) { .get { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .get-btn { transition: none; } }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
   .hint { position: absolute; z-index: 2; inset-inline-start: max(20px, calc((100% - 1120px) / 2)); bottom: 84px; color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: center; }
   .hint button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
@@ -127,10 +147,16 @@
     <div class="hero-copy">
       <h1>ارسم بفرشك أنت.</h1>
       <p class="lede">برنامج رسم لويندوز يقرأ فرش فوتوشوب وProcreate وClip Studio ويرسم فيها نفس الأصل. هذي نسخة تجريبية، جرّبها وقل لي رأيك.</p>
-      <a class="download" id="dl" href="https://github.com/secret67/fa-beta/releases/latest/download/FA-Beta-Setup-1.16.0-beta.1.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        نزّل FA Beta لويندوز
-      </a>
+      <div class="get">
+        <div class="get-opt">
+          <a class="get-btn get-store" href="https://apps.microsoft.com/detail/9PGV87PXGPG8"><svg class="get-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9V8a5 5 0 0 1 10 0v1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="9" width="24" height="19" rx="3.5" fill="currentColor" opacity=".16"/><rect x="4" y="9" width="24" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="13" width="5" height="5" fill="#f25022"/><rect x="16.5" y="13" width="5" height="5" fill="#7fba00"/><rect x="10.5" y="19" width="5" height="5" fill="#00a4ef"/><rect x="16.5" y="19" width="5" height="5" fill="#ffb900"/></svg><span class="get-txt"><small>حمّل من</small><b dir="ltr">Microsoft Store</b></span></a>
+          <ul class="get-perks"><li>مُوصى به</li><li>بدون تحذيرات</li><li>تحديثات تلقائية</li></ul>
+        </div>
+        <div class="get-opt">
+          <a class="get-btn get-exe" id="dl" href="https://github.com/secret67/fa-beta/releases/latest/download/FA-Beta-Setup-1.16.0-beta.1.exe"><svg class="get-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="get-txt"><b>تحميل مباشر <bdi dir="ltr">(.exe)</bdi></b></span></a>
+          <p class="get-note">للأجهزة بدون متجر. ممكن يطلع تحذير من ويندوز: اضغط <bdi dir="ltr">More info</bdi> ثم <bdi dir="ltr">Run anyway</bdi></p>
+        </div>
+      </div>
       <ul class="facts">
         <li>الإصدار <bdi dir="ltr">1.16.0-beta.1</bdi></li>
         <li>132 ميجا</li>
